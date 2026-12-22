@@ -42,17 +42,37 @@ svg{display:block;width:100%;height:auto}
 .nav button:disabled{opacity:.4;cursor:default}
 .ptitle{font-size:clamp(24px,5vw,38px);text-align:center;margin:8px 0 18px}
 .sheet{background:var(--card);border:3px solid var(--ink);border-radius:6px;box-shadow:7px 7px 0 var(--green);padding:22px;min-height:46vh;color:var(--soft);margin-bottom:22px}
-.nav a{font:inherit;font-weight:700;color:var(--ink);background:var(--mint);border:3px solid var(--ink);border-radius:4px;padding:6px 16px;text-decoration:none}
+.nav a{font:inherit;font-weight:700;color:#000;background-color:#fff;background-image:linear-gradient(to right,rgba(15,163,127,.35) 1px,transparent 1px),linear-gradient(to bottom,rgba(15,163,127,.35) 1px,transparent 1px);background-size:16px 16px;border:3px solid #0a3d33;border-radius:4px;padding:6px 16px;text-decoration:none}
 .nav a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+body.slideview .wrap{padding-top:28px}
+.slide{background-color:#fff;background-image:linear-gradient(to right,rgba(15,163,127,.35) 1px,transparent 1px),linear-gradient(to bottom,rgba(15,163,127,.35) 1px,transparent 1px);background-size:40px 40px;border:3px solid #0a3d33;border-radius:6px;box-shadow:7px 7px 0 var(--green);width:100%;height:min(72vh,620px);min-height:min(72vh,620px);max-height:min(72vh,620px);padding:48px 28px;margin:0 0 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#000;cursor:pointer;overflow:hidden}
+.slide-num{margin:0 0 14px;color:#000;font-size:16px;letter-spacing:.04em}
+.slide-title{margin:0;font-size:clamp(32px,7vw,56px);line-height:1.15;color:#000}
+.slide-img{display:none;max-width:100%;max-height:min(48vh,400px);width:auto;height:auto;object-fit:contain;border:3px solid #0a3d33;background:#fff}
+.slide.has-image .slide-num,.slide.has-image .slide-title{display:none}
+.slide.has-image .slide-img{display:block}
+.slide-body{display:none;width:min(640px,100%);text-align:left}
+.slide.has-content .slide-num,.slide.has-content .slide-title,.slide.has-content .slide-img{display:none}
+.slide.has-content .slide-body{display:block}
+.slide.has-content{padding:28px 22px}
+.slide-body h2{margin:0 0 14px;font-size:clamp(22px,4.4vw,36px);line-height:1.15;color:#000;text-align:center}
+.slide-sub{margin:-6px 0 12px;text-align:center;font-size:clamp(13px,2vw,17px);color:#000;font-weight:700}
+.slide-body ul{margin:0;padding:0 0 0 1.1em;color:#000}
+.slide-body li{margin:0 0 8px;font-size:clamp(14px,2vw,18px);line-height:1.35;color:#000;font-weight:700;-webkit-text-fill-color:#000}
+.slide-caption{display:none;margin:18px 0 0;font-size:clamp(22px,4vw,34px);line-height:1.2;color:#000;font-weight:700}
+.slide.has-caption .slide-img{display:block;max-height:min(42vh,340px)}
+.slide.has-caption .slide-caption{display:block}
 @media (prefers-reduced-motion:reduce){.road,.cur{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <header id="sitehead">
   <h1>Laiba’s thought process<span class="cur" aria-hidden="true"></span></h1>
   <hr class="rule">
+  </header>
   <div id="mapview">
-  <p class="hint">Click a pin to open that stop.</p>
+  <p class="hint">#creativity #firstpresentation</p>
   <div class="map">
     <svg viewBox="0 0 800 560" role="img" aria-label="Roadmap with four pins leading to a finish flag">
       <g class="grid" id="grid"></g>
@@ -64,19 +84,23 @@ svg{display:block;width:100%;height:auto}
   </div>
   </div>
   <div id="page" hidden>
-    <p class="hint" id="pnum"></p>
-    <h2 class="ptitle" id="ptitle"></h2>
-    <div class="sheet"><p>This page is waiting for its content.</p></div>
+    <article class="slide" id="slide">
+      <p class="slide-num" id="pnum"></p>
+      <h2 class="slide-title" id="ptitle"></h2>
+      <img class="slide-img" id="pimg" alt="">
+      <p class="slide-caption" id="pcaption"></p>
+      <div class="slide-body" id="pbody"></div>
+    </article>
     <div class="nav"><a href="#map">Back to the map</a><a id="pp" href="#map">Previous stop</a><a id="pn" href="#map">Next stop</a></div>
   </div>
 </div>
 <script>
 var stops=[
- {id:"working",ic:"✅",t:"What’s working",f:.14,lx:0,ly:56},
- {id:"not-working",ic:"🚧",t:"What’s not",f:.37,lx:0,ly:-46},
- {id:"edges",ic:"💪",t:"Knoovo’s edges",f:.62,lx:0,ly:56},
- {id:"ideas",ic:"💡",t:"My ideas",f:.82,lx:0,ly:-46},
- {id:"conclusion",ic:"🏁",t:"Conclusion",f:1,lx:0,ly:-46}
+ {id:"working",ic:"✅",t:"What’s working",f:.14,lx:0,ly:56,slides:[{type:"title"},{type:"image",src:"assets/stop1-cat.jpg",alt:"Cat with tongue out"},{type:"content",h:"Showcasing the real student struggle",items:["Focuses on the gap between understanding concepts and constructing exam answers.","Answer-construction reels have generated both reach and interaction.","Addresses a specific struggle CA/ACCA students relate to."]},{type:"image",src:"assets/stop1-dog.jpg",alt:"Small dog looking up",caption:"i can be formal and professional!!"},{type:"content",h:"community building thingies",sub:"WHAT MADE ME FOLLOW KNOOVO",items:["events and initiatives are motivating + forces berozgar students to sign up (me)","Networking and socializing opportunities and the taste of a normal uni student life gets alot of attention"]},{type:"content",h:"KEEPING IT REALLLL",items:["seeing people who have gone through, or are currently going through, the CA/ACCA journey creates an instant sense of familiarity, gets people in","Founders actively participating in the project makes the communication feel more personal and genuine, MORE REACH","It feels less like a brand trying to sell something and more like people who genuinely understand and want to help students (smth totally missing from this specific market imo)"]}]},
+ {id:"not-working",ic:"🚧",t:"What’s not",f:.37,lx:0,ly:-46,slides:[{type:"title"},{type:"image",src:"assets/stop2-guinea-pig.jpg",alt:"Guinea pig looking through a rainy window"},{type:"content",h:"no lambi baat !!!!!",items:["repetitive reels","no hook variety","need more ca log KEWL reels (i think this was supposed to be in ideas point)"]},{type:"image",src:"assets/stop2-not-reading.jpg",alt:"Guinea pig sitting with an open book",caption:"i hope this is not boring"}]},
+ {id:"edges",ic:"💪",t:"Knoovo’s edges",f:.62,lx:0,ly:56,slides:[{type:"title"},{type:"image",src:"assets/stop3-seal.jpg",alt:"Seal facing the camera",caption:"HYPE YOURSELVES UP"},{type:"content",h:"BIGGG GAP IN THE MARKET that knoovo has targeted (respectfully that needs to be abused)",items:["actually attempting exams","student experience and the things they miss out on","keeping it real with the actual experience we ALL face"]},{type:"image",src:"assets/stop3-lock-in.jpg",alt:"Rabbit in front of an explosion with time to lock in text",caption:"this was vague but this is just an overview, lots to discuss!!"}]},
+ {id:"ideas",ic:"💡",t:"My ideas",f:.82,lx:0,ly:-46,slides:[{type:"title"},{type:"image",src:"assets/stop4-expert-rabbit.jpg",alt:"Rabbit sitting on a keyboard",caption:"let me cook"},{type:"content",h:"start a students diary",items:["exam struggles","articleship stories","study routines","do short interviews"]},{type:"content",h:"expanding beyond the books",items:["post exam/results debrief","prep before articleship","hold workshops","more oppurtunuties for campus life activities"]},{type:"image",src:"assets/stop4-dont-ask.jpg",alt:"Black rabbit with Don't ask me any questions text",caption:"Advertising beyond social media, this is a long shot lambi discussion so lets save it for a proper meetup discussion"},{type:"image",src:"assets/stop4-pointing-rabbit.jpg",alt:"Rabbit with glasses pointing upward",caption:"more crazy stuff for march attempts, again, meetup discussion"}]},
+ {id:"conclusion",ic:"🏁",t:"Conclusion",f:1,lx:0,ly:-46,slides:[{type:"title"},{type:"image",src:"assets/stop5-bunny.jpg",alt:"Fluffy bunny with a pink exclamation mark",caption:"so basically i think you guys are cooking and we can cook more"},{type:"image",src:"assets/stop5-cats.jpg",alt:"Two cats with a handshake emoji",caption:"HOPE WE CAN GET EVERYTHING TO WORK AND BE AMAZING AND GOATED TOGETHER #positivity #hopecore"}]}
 ];
 var NS="http://www.w3.org/2000/svg",road=document.getElementById("road"),L=road.getTotalLength(),pins=document.getElementById("pins"),me=document.getElementById("me");
 var g=document.getElementById("grid"),s="";for(var x=0;x<=800;x+=40)s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="560"/>';for(var y=0;y<=560;y+=40)s+='<line x1="0" y1="'+y+'" x2="800" y2="'+y+'"/>';g.innerHTML=s;
@@ -99,13 +123,24 @@ function go(i){
  cancelAnimationFrame(raf);
  (function step(ts){if(!t0)t0=ts;var k=Math.min((ts-t0)/dur,1),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;pos=from+(to-from)*e;var p=road.getPointAtLength(L*pos);place(p.x,p.y);if(k<1)raf=requestAnimationFrame(step);else setTimeout(function(){location.hash=stops[i].id},250)})(performance.now());
 }
-var pg=document.getElementById("page"),mv=document.getElementById("mapview"),pp=document.getElementById("pp"),pn=document.getElementById("pn");
-function route(){var h=location.hash.slice(1),i=-1;stops.forEach(function(s,j){if(s.id==h)i=j});
- if(i<0){pg.hidden=true;mv.hidden=false;return}
- var s=stops[i];document.getElementById("ptitle").textContent=s.ic+" "+s.t;
- document.getElementById("pnum").textContent=i==stops.length-1?"The end":"Stop "+(i+1)+" of 4";
- pp.hidden=i==0;pp.href="#"+(i>0?stops[i-1].id:"map");pn.hidden=i==stops.length-1;pn.href="#"+(i<stops.length-1?stops[i+1].id:"map");
- mv.hidden=true;pg.hidden=false;scrollTo(0,0)}
+var pg=document.getElementById("page"),mv=document.getElementById("mapview"),pp=document.getElementById("pp"),pn=document.getElementById("pn"),hd=document.getElementById("sitehead"),slideEl=document.getElementById("slide"),pimg=document.getElementById("pimg"),pbody=document.getElementById("pbody"),pcaption=document.getElementById("pcaption");
+function slideCount(s){return s.slides?s.slides.length:1}
+function slideHash(i,n){return n>0?stops[i].id+"-"+(n+1):stops[i].id}
+function parseHash(h){var i=-1,n=0;stops.forEach(function(s,j){if(s.id==h){i=j;n=0}else if(h.indexOf(s.id+"-")==0){var k=parseInt(h.slice(s.id.length+1),10);if(k>=2&&k<=slideCount(s)){i=j;n=k-1}}});return {i:i,n:n}}
+function route(){var loc=parseHash(location.hash.slice(1)),i=loc.i,n=loc.n;
+ if(i<0){pg.hidden=true;mv.hidden=false;hd.hidden=false;document.body.classList.remove("slideview");return}
+ var s=stops[i],slides=s.slides||[{type:"title"}],curSlide=slides[n]||slides[0],last=slideCount(s)-1;
+ slideEl.classList.remove("has-image","has-content","has-caption");pbody.innerHTML="";pcaption.textContent="";
+ if(curSlide.type=="image"){slideEl.classList.add("has-image");pimg.src=curSlide.src;pimg.alt=curSlide.alt||"";if(curSlide.caption){slideEl.classList.add("has-caption");pcaption.textContent=curSlide.caption}}
+ else if(curSlide.type=="content"){slideEl.classList.add("has-content");pimg.removeAttribute("src");pimg.alt="";pbody.innerHTML="<h2>"+curSlide.h+"</h2>"+(curSlide.sub?"<p class=\"slide-sub\">("+curSlide.sub+")</p>":"")+"<ul>"+curSlide.items.map(function(t){return "<li>"+t+"</li>"}).join("")+"</ul>"}
+ else{pimg.removeAttribute("src");pimg.alt="";document.getElementById("ptitle").textContent=s.t;document.getElementById("pnum").textContent="Stop "+(i+1)}
+ var prevSlide=n>0?slideHash(i,n-1):"";
+ var nextSlide=n<last?slideHash(i,n+1):"";
+ slideEl.dataset.prev=prevSlide;slideEl.dataset.next=nextSlide;
+ pp.hidden=i==0;pp.href="#"+(i>0?stops[i-1].id:"map");pp.textContent="Previous stop";
+ pn.hidden=i==stops.length-1;pn.href="#"+(i<stops.length-1?stops[i+1].id:"map");pn.textContent="Next stop";
+ mv.hidden=true;pg.hidden=false;hd.hidden=true;document.body.classList.add("slideview");scrollTo(0,0)}
+slideEl.onclick=function(e){var r=slideEl.getBoundingClientRect(),goLeft=e.clientX-r.left<r.width/2,target=goLeft?slideEl.dataset.prev:slideEl.dataset.next;if(target)location.hash=target};
 addEventListener("hashchange",route);route();
 </script>
 </body>
