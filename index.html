@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laiba’s Thought Process</title>
+<meta name="claude:search" content="A minimal typewriter-style page titled Laiba’s Thought Process with a clickable roadmap drawn as a green and white map. Four pins on a winding road lead to a finish flag marking the conclusion. Tap a pin to open its stop.">
+<style>
+:root{--bg:#f6fcf9;--ink:#0a3d33;--card:#ffffff;--green:#0fa37f;--mint:#c4f3de;--soft:#4b6f65;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08231d;--ink:#e9fff8;--card:#0f3329;--mint:#17503f;--soft:#9cd0bf}}
+:root[data-theme="dark"]{--bg:#08231d;--ink:#e9fff8;--card:#0f3329;--mint:#17503f;--soft:#9cd0bf}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"American Typewriter","Courier Prime","Courier New",Courier,monospace;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 60px}
+h1{font-size:clamp(28px,7vw,54px);font-weight:700;letter-spacing:.02em;text-align:center;margin:44px 0 6px;line-height:1.15}
+.cur{display:inline-block;width:.5em;height:1em;background:var(--green);vertical-align:-.12em;margin-left:4px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.rule{border:0;border-top:3px double var(--ink);margin:18px auto 22px;width:min(420px,80%)}
+.hint{text-align:center;color:var(--soft);margin:0 0 18px;font-size:15px}
+.map{--card:#fff;--ink:#0a3d33;--mint:#c4f3de;--soft:#4b6f65;background:#fff;border:3px solid var(--ink);border-radius:6px;box-shadow:7px 7px 0 var(--green);padding:6px}
+svg{display:block;width:100%;height:auto}
+.grid line{stroke:var(--green);stroke-opacity:.35;stroke-width:1}
+.road-bg{fill:none;stroke:var(--mint);stroke-width:26;stroke-linecap:round}
+.road{fill:none;stroke:var(--green);stroke-width:4;stroke-dasharray:3 14;stroke-linecap:round;animation:mv 1.6s linear infinite}
+@keyframes mv{to{stroke-dashoffset:-34}}
+.pin{cursor:pointer;outline:none}
+.pin circle.b{fill:var(--card);stroke:var(--ink);stroke-width:3.5}
+.pin:hover circle.b,.pin:focus-visible circle.b,.pin.on circle.b{fill:var(--green)}
+.pin:focus-visible circle.ring{opacity:1}
+.ring{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 4;opacity:0}
+.pin.on .ring{opacity:1}
+.pin .ic{font-size:30px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin .lb{font-size:21px;font-weight:700;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:6px;pointer-events:none}
+#me{font-size:26px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.panel{margin-top:22px;border:3px solid var(--ink);border-radius:6px;padding:18px 20px;background:var(--card);box-shadow:5px 5px 0 var(--mint);min-height:140px}
+.panel h2{margin:0 0 6px;font-size:22px}
+.panel p{margin:0 0 14px;color:var(--soft)}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.nav button{font:inherit;font-weight:700;color:var(--ink);background:var(--mint);border:3px solid var(--ink);border-radius:4px;padding:6px 16px;cursor:pointer}
+.nav button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.nav button:disabled{opacity:.4;cursor:default}
+.ptitle{font-size:clamp(24px,5vw,38px);text-align:center;margin:8px 0 18px}
+.sheet{background:var(--card);border:3px solid var(--ink);border-radius:6px;box-shadow:7px 7px 0 var(--green);padding:22px;min-height:46vh;color:var(--soft);margin-bottom:22px}
+.nav a{font:inherit;font-weight:700;color:var(--ink);background:var(--mint);border:3px solid var(--ink);border-radius:4px;padding:6px 16px;text-decoration:none}
+.nav a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.road,.cur{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Laiba’s thought process<span class="cur" aria-hidden="true"></span></h1>
+  <hr class="rule">
+  <div id="mapview">
+  <p class="hint">Click a pin to open that stop.</p>
+  <div class="map">
+    <svg viewBox="0 0 800 560" role="img" aria-label="Roadmap with four pins leading to a finish flag">
+      <g class="grid" id="grid"></g>
+      <path id="road" class="road-bg" d="M70,490 C260,520 330,430 250,350 C170,270 120,200 260,150 C420,95 540,180 500,260 C460,340 560,400 680,330 C760,285 740,170 720,90"/>
+      <path class="road" d="M70,490 C260,520 330,430 250,350 C170,270 120,200 260,150 C420,95 540,180 500,260 C460,340 560,400 680,330 C760,285 740,170 720,90"/>
+      <g id="pins"></g>
+      <text id="me">🚗</text>
+    </svg>
+  </div>
+  </div>
+  <div id="page" hidden>
+    <p class="hint" id="pnum"></p>
+    <h2 class="ptitle" id="ptitle"></h2>
+    <div class="sheet"><p>This page is waiting for its content.</p></div>
+    <div class="nav"><a href="#map">Back to the map</a><a id="pp" href="#map">Previous stop</a><a id="pn" href="#map">Next stop</a></div>
+  </div>
+</div>
+<script>
+var stops=[
+ {id:"working",ic:"✅",t:"What’s working",f:.14,lx:0,ly:56},
+ {id:"not-working",ic:"🚧",t:"What’s not",f:.37,lx:0,ly:-46},
+ {id:"edges",ic:"💪",t:"Knoovo’s edges",f:.62,lx:0,ly:56},
+ {id:"ideas",ic:"💡",t:"My ideas",f:.82,lx:0,ly:-46},
+ {id:"conclusion",ic:"🏁",t:"Conclusion",f:1,lx:0,ly:-46}
+];
+var NS="http://www.w3.org/2000/svg",road=document.getElementById("road"),L=road.getTotalLength(),pins=document.getElementById("pins"),me=document.getElementById("me");
+var g=document.getElementById("grid"),s="";for(var x=0;x<=800;x+=40)s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="560"/>';for(var y=0;y<=560;y+=40)s+='<line x1="0" y1="'+y+'" x2="800" y2="'+y+'"/>';g.innerHTML=s;
+var els=[],cur=-1;
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+stops.forEach(function(st,i){
+ var p=road.getPointAtLength(L*st.f);st.x=p.x;st.y=p.y;
+ var gr=el("g",{"class":"pin",tabindex:0,role:"button","aria-label":st.t,transform:"translate("+p.x+","+p.y+")"});
+ gr.appendChild(el("circle",{"class":"ring",r:40}));gr.appendChild(el("circle",{"class":"b",r:30}));
+ var ic=el("text",{"class":"ic"});ic.textContent=st.ic;gr.appendChild(ic);
+ var lb=el("text",{"class":"lb",x:st.lx,y:st.ly});lb.textContent=st.t;gr.appendChild(lb);
+ gr.onclick=function(){go(i)};gr.onkeydown=function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();go(i)}};
+ pins.appendChild(gr);els.push(gr)});
+var st0=road.getPointAtLength(0);place(st0.x,st0.y);
+function place(x,y){me.setAttribute("x",x);me.setAttribute("y",y-42)}
+var raf,pos=0;
+function go(i){
+ cur=i;els.forEach(function(e,j){e.classList.toggle("on",j==i)});
+ var to=stops[i].f,from=pos,t0=null,dur=matchMedia("(prefers-reduced-motion:reduce)").matches?1:900;
+ cancelAnimationFrame(raf);
+ (function step(ts){if(!t0)t0=ts;var k=Math.min((ts-t0)/dur,1),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;pos=from+(to-from)*e;var p=road.getPointAtLength(L*pos);place(p.x,p.y);if(k<1)raf=requestAnimationFrame(step);else setTimeout(function(){location.hash=stops[i].id},250)})(performance.now());
+}
+var pg=document.getElementById("page"),mv=document.getElementById("mapview"),pp=document.getElementById("pp"),pn=document.getElementById("pn");
+function route(){var h=location.hash.slice(1),i=-1;stops.forEach(function(s,j){if(s.id==h)i=j});
+ if(i<0){pg.hidden=true;mv.hidden=false;return}
+ var s=stops[i];document.getElementById("ptitle").textContent=s.ic+" "+s.t;
+ document.getElementById("pnum").textContent=i==stops.length-1?"The end":"Stop "+(i+1)+" of 4";
+ pp.hidden=i==0;pp.href="#"+(i>0?stops[i-1].id:"map");pn.hidden=i==stops.length-1;pn.href="#"+(i<stops.length-1?stops[i+1].id:"map");
+ mv.hidden=true;pg.hidden=false;scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
